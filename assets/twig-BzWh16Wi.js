@@ -633,10 +633,12 @@ Classic Tweets
             <a href="/{{ ranking.ranking.id ~ ext }}" class="button pri">View all Top 250</a>
         </header>
         {% set game = ranking.apps.0 %}
-        <a href="{{ steam.app_url(game.id) }}">
+        <div>
             {{ _self.img(game.id, ranking.app_media[game.id]) }}
-            <span class="button 2nd">Game of the Day</span>
-            <span class="button pri ranking-label">Steam Top 250 #{{ game.rank }}</span>
+            <a href="{{ steam.app_url(game.id) }}" class="button 2nd">Game of the Day</a>
+            <a href="/{{ ranking.ranking.id ~ ext }}#{{ game.rank }}" class="button pri ranking-label">
+                Steam Top 250 #{{ game.rank }}
+            </a>
 
             <span>
                 {{ game.keystone_tag }} \xA0&bull;\xA0 {{ game.developer }} \xA0&bull;\xA0
@@ -644,7 +646,8 @@ Classic Tweets
             </span>
             <h3>{{ game.name }}</h3>
             <p>{{ game.blurb }}</p>
-        </a>
+            <a class="app-link" href="{{ steam.app_url(game.id) }}" aria-label="View {{ game.name }}"></a>
+        </div>
     </section>
 
     {% set ranking = rankings['7day'] %}
@@ -1428,12 +1431,12 @@ style="display:none;visibility:hidden"></iframe></noscript>
 
         <ul>
             <li><a href="{{ club250 }}/join">Join</a>
-            <li><a href="/about{{ ext }}">About</a>
             <li><a href="{{ discord }}">Discord</a>
             <li><a href="https://store.steampowered.com/curator/32686107/">Curator</a>
             <li><a href="mailto:bilge@steam250.com">Email</a>
             <li><a href="https://github.com/250">Source</a>
             <li><a href="/privacy{{ ext }}">Privacy</a>
+            <li><a href="/about{{ ext }}">About</a>
         </ul>
 
         <div>
