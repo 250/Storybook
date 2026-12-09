@@ -616,7 +616,16 @@ Classic Tweets
                         ></object>
                         <span class="label" data-sale-label>{{ story.label }}</span>
                         <h3>{{ story.headline }}</h3>
-                        <p>{{ story.summary }}</p>
+                        <p data-sale-summary-upcoming {{ story.sale.active ? 'hidden' }}>
+                            Get your wishlist ready for {{ story.headline }}, one of Steam's four store-wide seasonal
+                            sales each year. Explore Steam 250's rankings to find your next favourite before the
+                            discounts arrive.
+                        </p>
+                        <p data-sale-summary-active {{ not story.sale.active ? 'hidden' }}>
+                            {{ story.headline }} is under way, bringing discounts across the store in one of Steam's
+                            four seasonal sales each year. Browse Steam 250's rankings to find your next favourite
+                            for less.
+                        </p>
                         <p class="sale-dates">
                             <time datetime="{{ story.sale.start|date('c', tz) }}">
                                 {{ story.sale.start|date('j F Y', tz) }}
