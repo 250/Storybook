@@ -1091,6 +1091,18 @@ Classic Tweets
                     </div>
                     {# Tag and labels. #}
                     <div>
+                        {% if app.goty_date %}
+                            <a class="goty" href="{{ club250 }}/goty#{{ app.goty_date|date('Y') }}"
+                                title="GotY {{ app.goty_date|date('Y') }}">
+                                <img src="{{ club250_static }}/img/gotx.webp" alt="Steam 250 Game of the Year">
+                            </a>
+                        {% endif %}
+                        {% if app.gotm_date %}
+                            <a class="gotm" href="{{ club250 }}/gotm#{{ app.gotm_date|date('Ym') }}"
+                                title="GotM {{ app.gotm_date|date('F Y') }}">
+                                <img src="{{ club250_static }}/img/gotx.webp" alt="Steam 250 Game of the Month">
+                            </a>
+                        {% endif %}
                         {# Labels. #}
                         {% if app.adult or app.vrx %}
                             <span>
@@ -1159,6 +1171,7 @@ Classic Tweets
                         </span>
                         {% if app.discount > 0 %}
                             <span>\${{ (app.price / 100)|number_format(2) }}</span>
+                            <span>-{{ app.discount }}%</span>
                         {% endif %}
                     {% endif %}
                 </div>
