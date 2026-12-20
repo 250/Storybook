@@ -746,7 +746,7 @@ Classic Tweets
                             </span>
                         </div>
                         <div class="details-row">
-                            <span>{{ game.keystone_tag }}  &bull;  {{ game.developer }}</span>
+                            <span>{{ game.keystone_tag }} \xA0&bull;\xA0 {{ game.developer }}</span>
                             {{ _self.meter(game) }}
                         </div>
                     </footer>
@@ -1417,6 +1417,9 @@ style="display:none;visibility:hidden"></iframe></noscript>
                             </div>
                             <div>
                                 <div>
+                                    <a href="{{ club250 }}/oracle" class="oracle">Oracle</a>
+                                </div>
+                                <div>
                                     <a href="{{ club250 }}/stories" class="stories">Stories</a>
                                     {{ include('@components/micro tier.twig', {tier: 1, benefit: 'story'}) }}
                                 </div>
@@ -1424,13 +1427,15 @@ style="display:none;visibility:hidden"></iframe></noscript>
                                     <a href="{{ club250 }}/ranking/my-games" class="myrank">My Games</a>
                                     {{ include('@components/micro tier.twig', {tier: 2, benefit: 'myrank'}) }}
                                 </div>
-                                <div>
-                                    <a href="{{ club250 }}/gotm" class="gotm">Games of the Month</a>
-                                    {{ include('@components/micro tier.twig', {tier: 1, benefit: 'awards'}) }}
-                                </div>
-                                <div>
-                                    <a href="{{ club250 }}/goty" class="goty">Games of the Year</a>
-                                    {{ include('@components/micro tier.twig', {tier: 1, benefit: 'awards'}) }}
+                                <div class="awards">
+                                    <div>
+                                        <a href="{{ club250 }}/gotm" class="gotm">GotM</a>
+                                        {{ include('@components/micro tier.twig', {tier: 1, benefit: 'awards'}) }}
+                                    </div>
+                                    <div>
+                                        <a href="{{ club250 }}/goty" class="goty">GotY</a>
+                                        {{ include('@components/micro tier.twig', {tier: 1, benefit: 'awards'}) }}
+                                    </div>
                                 </div>
                             </div>
                         </div>
