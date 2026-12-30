@@ -742,6 +742,9 @@ Classic Tweets
                         <div class="title-row">
                             <span>{{ game.name }} <span>{{ game.release_date|date('Y') }}</span></span>
                             <span class="price">
+                                {%- if game.discount -%}
+                                    <i class="discount">-{{ game.discount }}%</i>
+                                {%- endif -%}
                                 {{ (game.free or game.price is same as(0)) ? 'Free' : '$' ~ ((game.discount_price ?: game.price) / 100) }}
                             </span>
                         </div>
@@ -833,7 +836,12 @@ Classic Tweets
                 <span>{{ game.name }} <span>{{ game.release_date|date('Y') }}</span></span>
                 <span class="keystone">{{ game.keystone_tag }}</span>
                 <span>\${{ game.price / 100 }}</span>
-                <span>\${{ game.discount_price / 100 }}</span>
+                <span>
+                    {%- if game.discount -%}
+                        <i class="discount">-{{ game.discount }}%</i>
+                    {%- endif -%}
+                    \${{ game.discount_price / 100 }}
+                </span>
             </a>
             {% endfor %}
         </ol>
@@ -853,7 +861,12 @@ Classic Tweets
                 <span>{{ game.name }} <span>{{ game.release_date|date('Y') }}</span></span>
                 <span class="keystone">{{ game.keystone_tag }}</span>
                 {% if game.discount_price %}<span>\${{ game.price / 100 }}</span>{% endif %}
-                <span>\${{ (game.discount_price ? game.discount_price : game.price) / 100 }}</span>
+                <span>
+                    {%- if game.discount -%}
+                        <i class="discount">-{{ game.discount }}%</i>
+                    {%- endif -%}
+                    \${{ (game.discount_price ? game.discount_price : game.price) / 100 }}
+                </span>
             </a>
             {% endfor %}
         </ol>
