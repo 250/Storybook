@@ -157,6 +157,11 @@ import{a as e,i as t,n,r,t as i}from"./rolldown-runtime-D0SfkDIG.js";var a;funct
         and old games are released on Steam.
     </p>
     {% endif %}
+    {% if ranking.year is defined and year >= 2010 and year < 'now'|date('Y') %}
+    <p class="tip">
+        See the <a href="{{ club250 }}/ranking/250/year/{{ year }}#1">frozen {{ year }} ranking</a> at year end.
+    </p>
+    {% endif %}
     <p class="tip">
         Compare with <a href="/reviews/{{ (ranking.year ?? 'old') ~ ext }}">most reviewed games {{ desc }}</a>.
     </p>
@@ -1399,7 +1404,7 @@ style="display:none;visibility:hidden"></iframe></noscript>
                         {% endif %}
                     </div>
 
-                <li>Dates
+                <li>Periods
                     <div>
                         <div>
                             <span>Recent</span>
