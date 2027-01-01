@@ -759,11 +759,13 @@ Classic Tweets
         </div>
     </section>
 
-    {% set ranking = rankings['now'|date('Y')] %}
+    {% set ranking = rankings.annual %}
     <section class="vcards yr">
         <header>
             <h2><a href="/{{ ranking.ranking.id ~ ext }}">Best of {{ ranking.ranking.id }}</a></h2>
-            <a href="/{{ ranking.ranking.id ~ ext }}" class="button pri">View all This Year</a>
+            <a href="/{{ ranking.ranking.id ~ ext }}" class="button pri">
+                View all {{ ranking.ranking.year == 'now'|date('Y') ? 'This' : 'Last' }} Year
+            </a>
         </header>
         <div>
             <ol>
