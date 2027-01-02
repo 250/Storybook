@@ -159,7 +159,7 @@ import{a as e,i as t,n,r,t as i}from"./rolldown-runtime-D0SfkDIG.js";var a;funct
     {% endif %}
     {% if ranking.year is defined and year >= 2010 and year < 'now'|date('Y') %}
     <p class="tip">
-        See the <a href="{{ club250 }}/ranking/250/year/{{ year }}#1">frozen {{ year }} ranking</a> at year end.
+        See the <a href="{{ club250 }}/ranking/250/year/{{ year }}">frozen {{ year }} ranking</a> at year end.
     </p>
     {% endif %}
     <p class="tip">
@@ -1753,7 +1753,7 @@ https://store.steampowered.com/search/?sort_by=Reviews_DESC&amp;category1=998&am
 
 {% block score_heading %}Concurrent Players{% endblock %}
 {% block score %}{{ app.average_players_1d|unit_format }}{% endblock %}
-`})))()}var xe;function Se(){return(Se=n((()=>{xe=`<h3>Date Rankings</h3>
+`})))()}var xe;function Se(){return(Se=n((()=>{xe=`<h3>Period Rankings</h3>
 <ol>
     <li><a href="/7day{{ ext }}" class="dt7 {{ id == 'recent' ? 'sel' }}">Recent</a>
     <li><a href="/{{ 'now'|date('Y') ~ ext }}" class="annum {{ id == 'annum' ? 'sel' }}">Best of the Year</a>
